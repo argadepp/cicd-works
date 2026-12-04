@@ -15,7 +15,7 @@ check() {
 
 check "git" git --version
 check "make" make --version
-check "Go >= 1.27" bash -c 'v="$(go version | awk "{print \$3}" | sed "s/^go//")"; [[ "$v" == 1.27 || "$v" > 1.27 ]]'
+check "Go >= 1.27" bash -c 'v="$(go version | awk "{print \$3}" | sed "s/^go//")"; [[ "$(printf "%s\\n%s\\n" 1.27 "$v" | sort -V | head -n1)" == 1.27 ]]'
 check "kubectl >= 1.37" bash -c 'v="$(kubectl version --client -o json | jq -r .clientVersion.gitVersion | sed "s/^v//")"; [[ "$(printf "%s\n%s\n" 1.37 "$v" | sort -V | head -n1)" == 1.37 ]]'
 check "Vagrant >= 2.4" bash -c 'v="$(vagrant --version | awk "{print \$2}")"; [[ "$(printf "%s\n%s\n" 2.4 "$v" | sort -V | head -n1)" == 2.4 ]]'
 check "VirtualBox 7" bash -c 'VBoxManage --version | grep -Eq "^7\."'
