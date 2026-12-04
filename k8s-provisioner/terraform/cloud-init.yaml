@@ -1,0 +1,23 @@
+#cloud-config
+package_update: true
+package_upgrade: false
+packages:
+  - ca-certificates
+  - curl
+  - git
+  - jq
+  - make
+  - unzip
+  - wget
+  - gnupg
+  - software-properties-common
+
+write_files:
+  - path: /usr/local/sbin/install-k8s-provisioner-prerequisites.sh
+    owner: root:root
+    permissions: '0755'
+    content: |
+${indent(6, install_script)}
+
+runcmd:
+  - [ bash, -lc, "ADMIN_USERNAME='${admin_username}' /usr/local/sbin/install-k8s-provisioner-prerequisites.sh" ]
