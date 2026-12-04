@@ -1,0 +1,50 @@
+name: k8s-provisioner Terraform validation
+
+on:
+  pull_request:
+    paths:
+      - "k8s-provisioner/**"
+      - ".github/workflows/k8s-provisioner-terraform.yml"
+      - "README.md"
+  push:
+    branches:
+      - master
+    paths:
+      - "k8s-provisioner/**"
+      - ".github/workflows/k8s-provisioner-terraform.yml"
+      - "README.md"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Format and validate Terraform
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: k8s-provisioner/terraform
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: latest
+          terraform_wrapper: false
+
+      - name: Check formatting
+        run: terraform fmt -check -recursive
+
+      - name: Initialize providers without backend
+        run: terraform init -backend=false
+
+      - name: Validate configuration
+        run: terraform validate
+
+      - name: Check prerequisite shell scripts
+        working-directory: .
+        run: |
+          bash -n k8s-provisioner/scripts/install-prerequisites.sh
+          bash -n k8s-provisioner/scripts/verify-prerequisites.sh

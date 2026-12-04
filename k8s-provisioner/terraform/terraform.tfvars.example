@@ -1,0 +1,15 @@
+# Copy to terraform.tfvars and set your own values.
+# Generate an SSH key if needed: ssh-keygen -t ed25519 -C "k8s-provisioner-lab"
+location            = "centralindia"
+resource_group_name = "rg-k8s-provisioner-lab"
+vm_name             = "vm-k8s-provisioner"
+vm_size             = "Standard_D16s_v5"
+os_disk_size_gb     = 128
+admin_username      = "azureuser"
+
+# Replace with your current public IP and /32. Do not use 0.0.0.0/0.
+allowed_ssh_cidr = "203.0.113.10/32"
+ssh_public_key_path = "~/.ssh/id_ed25519.pub"
+
+# Optional when Azure CLI subscription context is already selected:
+# subscription_id = "00000000-0000-0000-0000-000000000000"
