@@ -11,6 +11,7 @@ packages:
   - wget
   - gnupg
   - software-properties-common
+  - sudo
 
 write_files:
   - path: /usr/local/sbin/install-k8s-provisioner-prerequisites.sh
