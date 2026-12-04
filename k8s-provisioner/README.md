@@ -86,10 +86,13 @@ Cloud-init installs the tools automatically on first boot. Follow progress:
     sudo tail -f /var/log/cloud-init-output.log
     cloud-init status --wait
 
-Run the verification script from a checkout of this repository, or copy it to
-the VM:
+Clone this repository on the VM and run its verification script:
 
+    git clone https://github.com/argadepp/cicd-works.git
+    cd cicd-works/k8s-provisioner
     bash scripts/verify-prerequisites.sh
+
+Then return to your home directory before cloning the upstream project.
 
 The host prerequisites installed are:
 
