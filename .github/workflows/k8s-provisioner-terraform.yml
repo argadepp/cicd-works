@@ -45,4 +45,6 @@ jobs:
 
       - name: Check prerequisite shell scripts
         working-directory: .
-        run: bash -n k8s-provisioner/scripts/install-prerequisites.sh k8s-provisioner/scripts/verify-prerequisites.sh
+        run: |
+          bash -n k8s-provisioner/scripts/install-prerequisites.sh
+          bash -n k8s-provisioner/scripts/verify-prerequisites.sh
