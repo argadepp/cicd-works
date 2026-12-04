@@ -6,6 +6,7 @@ A collection of CI/CD experiments:
 - Local Jenkins + Git + Nginx deployment demo in `nginx-demo/`.
 - HashiCorp Vault + Kubernetes application secret-injection POC in `vault-demo/`.
 - End-to-end Vault authentication POC in `vault-auth-poc/` (dynamic PostgreSQL credentials with expiry/revocation, JWT verification, PKI mutual TLS, Vault Agent Injector and direct SDK auth).
+- Azure-hosted Kubernetes lab infrastructure for `k8s-provisioner` in `k8s-provisioner/` (Terraform VM/network and cloud-init prerequisites for nested VirtualBox + Vagrant).
 
 ## Local Jenkins + Nginx demo
 
@@ -22,6 +23,10 @@ The sample FastAPI image is built and published to GitHub Container Registry by 
 See [vault-auth-poc/README.md](vault-auth-poc/README.md) for the extended authentication lab. It adds short-lived PostgreSQL credentials, lease expiry and revocation tests, JWT signature/expiry verification, PKI-issued mutual TLS, and both Vault Agent Injector and direct `hvac` SDK integrations. Its image is built by [vault-auth-poc.yml](.github/workflows/vault-auth-poc.yml).
 
 > The Vault demo uses development mode and demo credentials for an isolated local lab only. Follow the README security notes before adapting it for a shared or production environment.
+
+## k8s-provisioner Azure lab
+
+See [k8s-provisioner/README.md](k8s-provisioner/README.md) for Terraform deployment of an Azure nested-virtualization host, automatic installation of VirtualBox, Vagrant, Go and kubectl, and instructions for launching the upstream Kubernetes lab.
 
 ## Existing Dagger experiment
 
